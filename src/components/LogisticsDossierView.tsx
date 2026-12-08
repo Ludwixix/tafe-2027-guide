@@ -1,0 +1,308 @@
+import { useRef, useState } from 'react';
+import {
+  CAMPUS_ROUTES,
+  CREDENTIAL_AUDIT,
+  RPL_RECORDS,
+  SOURCE_DOCS,
+  type CredentialItem,
+} from '../data/planData';
+import type { NavigatorState } from '../hooks/usePersistentState';
+import {
+  DownloadIcon,
+  MapPinIcon,
+  RotateCcwIcon,
+  ShieldCheckIcon,
+  UploadIcon,
+} from './Icons';
+
+interface Props {
+  state: NavigatorState;
+  onImportState: (imported: Partial<NavigatorState>) => void;
+  onResetProgress: () => void;
+}
+
+export function LogisticsDossierView({ state, onImportState, onResetProgress }: Props) {
+  const [credFilter, setCredFilter] = useState<'all' | CredentialItem['status']>('all');
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+  const visibleCreds =
+    credFilter === 'all'
+      ? CREDENTIAL_AUDIT
+      : CREDENTIAL_AUDIT.filter((c) => c.status === credFilter);
+
+  function handleExport() {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `tafe-2027-guide-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function handleFileSelected(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result)) as Partial<NavigatorState>;
+        onImportState(parsed);
+      } catch {
+        // Handled silently if invalid JSON
+      }
+    };
+    reader.readAsText(file);
+    e.target.value = '';
+  }
+
+  return (
+    <>
+      <div className="page-header">
+        <div>
+          <div className="page-eyebrow mono">INNER-SOUTH MELBOURNE · CREDENTIAL HYGIENE &amp; RPL</div>
+          <h1 className="page-title">Logistics, Credentials &amp; RPL Dossier</h1>
+          <p className="page-desc">
+            Door-to-door PTV vs. personal vehicle logistics, verified active/expired/never-claim
+            truthfulness guardrails, Credit Transfer rules, and local backup controls.
+          </p>
+        </div>
+      </div>
+
+      {/* CAMPUS COMMUTE MATRIX */}
+      <section className="card" aria-label="Inner-South Melbourne campus logistics">
+        <div className="card-header">
+          <h2 className="card-title">
+            <MapPinIcon size={18} />
+            Campus Commute Matrix from Inner-South Melbourne
+          </h2>
+          <span className="badge badge-neutral mono">SANDRINGHAM LINE · TRAMS 16/64/78 · PERSONAL VEHICLE</span>
+        </div>
+        <div className="table-wrap">
+          <table className="data-table">
+            <thead>
+              <tr>
+                <th>Campus &amp; Course</th>
+                <th>Dist.</th>
+                <th>PTV Route</th>
+                <th>personal vehicle &amp; Parking</th>
+                <th>Verdict</th>
+              </tr>
+            </thead>
+            <tbody>
+              {CAMPUS_ROUTES.map((r) => (
+                <tr key={r.id}>
+                  <td>
+                    <strong>{r.campus}</strong>
+                    <div style={{ fontSize: '0.77rem', color: 'var(--ink-muted)', marginTop: 2 }}>
+                      {r.courses}
+                    </div>
+                  </td>
+                  <td className="mono">{r.distanceKm}</td>
+                  <td>{r.ptvRoute}</td>
+                  <td>
+                    {r.driveRoute}
+                    <div className="mono" style={{ fontSize: '0.76rem', color: 'var(--ink-muted)', marginTop: 3 }}>
+                      {r.parkingCost}
+                    </div>
+                  </td>
+                  <td>
+                    <span
+                      className={`badge mono ${
+                        r.verdict === 'VEHICLE'
+                          ? 'badge-ochre'
+                          : r.verdict === 'PTV'
+                            ? 'badge-ok'
+                            : 'badge-info'
+                      }`}
+                    >
+                      USE {r.verdict}
+                    </span>
+                    <div style={{ fontSize: '0.76rem', color: 'var(--ink-secondary)', marginTop: 4 }}>
+                      {r.verdictNote}
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {/* VERIFIED CREDENTIAL GUARDRAIL AUDIT */}
+      <section className="card" aria-label="Verified credential and ticket audit">
+        <div className="card-header">
+          <h2 className="card-title">
+            <ShieldCheckIcon size={18} />
+            Truthfulness &amp; Credential Guardrail Audit
+          </h2>
+          <div className="tab-strip" role="group" aria-label="Filter credentials">
+            {(
+              [
+                { id: 'all', label: 'All' },
+                { id: 'active', label: 'Active' },
+                { id: 'verify', label: 'Verify' },
+                { id: 'expired', label: 'Expired' },
+                { id: 'never-claim', label: 'NEVER Claim' },
+              ] as Array<{ id: 'all' | CredentialItem['status']; label: string }>
+            ).map((f) => (
+              <button
+                key={f.id}
+                type="button"
+                className="tab-chip"
+                aria-pressed={credFilter === f.id}
+                onClick={() => setCredFilter(f.id)}
+              >
+                {f.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+          {visibleCreds.map((c) => {
+            const cls =
+              c.status === 'active'
+                ? 'badge-ok'
+                : c.status === 'verify'
+                  ? 'badge-warn'
+                  : c.status === 'expired'
+                    ? 'badge-neutral'
+                    : 'badge-danger';
+            return (
+              <div
+                key={c.id}
+                className={`callout ${c.status === 'never-claim' ? 'callout-danger' : ''}`}
+                style={{ display: 'flex', flexDirection: 'column', gap: 5 }}
+              >
+                <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
+                  <span className={`badge mono ${cls}`}>{c.status.toUpperCase()}</span>
+                  <strong style={{ color: 'var(--ink-primary)' }}>{c.name}</strong>
+                </div>
+                <span>{c.detail}</span>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* RPL & CREDIT TRANSFER DOSSIER */}
+      <section className="card" aria-label="Credit transfer versus fee-based RPL dossier">
+        <div className="card-header">
+          <h2 className="card-title">Unit-by-Unit Credit Transfer vs. Fee-Based RPL</h2>
+        </div>
+        <div className="table-wrap">
+          <table className="data-table">
+            <thead>
+              <tr>
+                <th>Prior Record</th>
+                <th>Units / Package</th>
+                <th>Transfer Verdict</th>
+                <th>Actionable Guidance</th>
+              </tr>
+            </thead>
+            <tbody>
+              {RPL_RECORDS.map((r) => (
+                <tr key={r.id}>
+                  <td>
+                    <strong>{r.title}</strong>
+                    <div className="mono" style={{ fontSize: '0.75rem', color: 'var(--ink-muted)' }}>
+                      {r.issued}
+                    </div>
+                  </td>
+                  <td className="mono" style={{ fontSize: '0.78rem' }}>
+                    {r.unitsOrCode}
+                  </td>
+                  <td>
+                    <span
+                      className={`badge ${
+                        r.transferType === 'Free Credit Transfer'
+                          ? 'badge-ok'
+                          : r.transferType === 'Fee-Based RPL / Gap'
+                            ? 'badge-warn'
+                            : 'badge-neutral'
+                      }`}
+                    >
+                      {r.transferType}
+                    </span>
+                  </td>
+                  <td>{r.guidance}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {/* SOURCE DOCUMENT VAULT & PROGRESS BACKUP */}
+      <section className="grid-2">
+        <article className="card">
+          <h2 className="card-title" style={{ marginBottom: 12 }}>
+            Verified Research Vault (`/Users/s/2027`)
+          </h2>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+            {SOURCE_DOCS.map((doc) => (
+              <div
+                key={doc.file}
+                className="callout"
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  gap: 10,
+                }}
+              >
+                <div>
+                  <div className="mono" style={{ fontWeight: 600, color: 'var(--ink-primary)' }}>
+                    {doc.file}
+                  </div>
+                  <div style={{ fontSize: '0.79rem', color: 'var(--ink-secondary)' }}>{doc.title}</div>
+                </div>
+                <span className="badge badge-neutral mono">{doc.size}</span>
+              </div>
+            ))}
+          </div>
+        </article>
+
+        <article className="card" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <h2 className="card-title">Backup &amp; Privacy Controls</h2>
+          <p style={{ fontSize: '0.86rem', color: 'var(--ink-secondary)' }}>
+            All gate checklists, reference notes, timeline progress, and simulator sliders stay{' '}
+            <strong>100% local in your browser</strong> (`localStorage`) — zero cloud tracking or
+            external upload. Export a JSON snapshot anytime.
+          </p>
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+            <button type="button" className="btn btn-primary" onClick={handleExport}>
+              <DownloadIcon size={15} />
+              Export Progress JSON
+            </button>
+            <button
+              type="button"
+              className="btn"
+              onClick={() => fileInputRef.current?.click()}
+            >
+              <UploadIcon size={15} />
+              Import Backup
+            </button>
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="application/json"
+              onChange={handleFileSelected}
+              style={{ display: 'none' }}
+            />
+            <button type="button" className="btn btn-ghost" onClick={onResetProgress}>
+              <RotateCcwIcon size={15} />
+              Reset Checklists
+            </button>
+          </div>
+          <div className="callout callout-warn">
+            <strong>Repo Privacy Reminder:</strong> This repository holds personal Centrelink,
+            TITAB (<span className="mono">existing registration</span>), and career details. If you push to GitHub,
+            always create a <strong>private</strong> repository (`gh repo create --private`).
+          </div>
+        </article>
+      </section>
+    </>
+  );
+}
