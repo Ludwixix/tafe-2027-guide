@@ -49,6 +49,7 @@ describe('All 6 Navigator Views Render Cleanly', () => {
     expect(html).toContain('24/02/2027');
     expect(html).toContain('31/03/2027');
     expect(html).toContain('12/07/2027');
+    expect(html).toContain('Export .ics');
   });
 
   it('renders ComparatorView with all 12 pathways and sensitivity tuner trigger', () => {
@@ -60,7 +61,8 @@ describe('All 6 Navigator Views Render Cleanly', () => {
     expect(html).toContain('MEM50222');
     expect(html).toContain('UEE22025');
     expect(html).toContain('Tune Rubric Weights');
-    expect(html).toContain('DEEP DIVE — VERIFIED');
+    expect(html).toContain('DEEP DIVE — VERIFIED 10/12/2026');
+    expect(html).toContain('Search course');
     expect(html).toContain('Bundoora field days');
   });
 

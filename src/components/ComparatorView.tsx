@@ -40,6 +40,7 @@ function tierBadgeClass(tier: ShortlistTier): string {
 export function ComparatorView({ weights, onUpdateWeights }: Props) {
   const [bucketFilter, setBucketFilter] = useState<'all' | 'B' | 'A'>('all');
   const [tierFilter, setTierFilter] = useState<'all' | 'shortlist' | 'reserves' | 'excluded'>('all');
+  const [query, setQuery] = useState('');
   const [expandedId, setExpandedId] = useState<string>('B5');
   const [showTuner, setShowTuner] = useState(false);
 
@@ -52,11 +53,16 @@ export function ComparatorView({ weights, onUpdateWeights }: Props) {
 
   const ranked = rankPathways(COURSE_PATHWAYS, weights);
 
+  const needle = query.trim().toLowerCase();
   const visible = ranked.filter((c) => {
     if (bucketFilter !== 'all' && c.bucket !== bucketFilter) return false;
     if (tierFilter === 'shortlist' && c.tier !== 'winner' && c.tier !== 'runner-up') return false;
     if (tierFilter === 'reserves' && c.tier !== 'reserve' && c.tier !== 'tactical-addon') return false;
     if (tierFilter === 'excluded' && c.tier !== 'gated-out' && c.tier !== 'eliminated') return false;
+    if (needle) {
+      const hay = `${c.id} ${c.name} ${c.code} ${c.provider} ${c.campus}`.toLowerCase();
+      if (!hay.includes(needle)) return false;
+    }
     return true;
   });
 
@@ -145,6 +151,22 @@ export function ComparatorView({ weights, onUpdateWeights }: Props) {
 
       {/* FILTER CONTROLS */}
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, justifyContent: 'space-between' }}>
+        <input
+          type="search"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Search course, code or provider…"
+          aria-label="Search courses"
+          style={{
+            flex: '1 1 220px',
+            minWidth: 180,
+            padding: '8px 10px',
+            borderRadius: 8,
+            border: '1px solid var(--line, #334)',
+            background: 'transparent',
+            color: 'inherit',
+          }}
+        />
         <div className="tab-strip" role="group" aria-label="Filter by bucket">
           <button
             type="button"
@@ -152,7 +174,7 @@ export function ComparatorView({ weights, onUpdateWeights }: Props) {
             aria-pressed={bucketFilter === 'all'}
             onClick={() => setBucketFilter('all')}
           >
-            All Buckets (12)
+            All Buckets ({COURSE_PATHWAYS.length})
           </button>
           <button
             type="button"
@@ -374,7 +396,7 @@ export function ComparatorView({ weights, onUpdateWeights }: Props) {
                         className="mono"
                         style={{ fontSize: '0.72rem', color: 'var(--ink-muted)' }}
                       >
-                        DEEP DIVE — VERIFIED
+                        DEEP DIVE — VERIFIED 10/12/2026
                       </div>
                       <p style={{ marginTop: 6 }}>
                         <strong>{deep.headline}</strong>

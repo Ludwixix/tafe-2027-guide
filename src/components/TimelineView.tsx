@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { TIMELINE_MILESTONES, type TimelineMilestone } from '../data/planData';
-import { ExternalLinkIcon } from './Icons';
+import { downloadIcs } from '../lib/ics';
+import { CalendarIcon, ExternalLinkIcon } from './Icons';
 
 interface Props {
   completedMilestones: Record<string, boolean>;
@@ -28,6 +29,19 @@ export function TimelineView({ completedMilestones, onToggleMilestone }: Props) 
 
   const doneCount = TIMELINE_MILESTONES.filter((m) => completedMilestones[m.id]).length;
 
+  const handleExportIcs = () => {
+    downloadIcs(
+      TIMELINE_MILESTONES.map((m) => ({
+        uid: m.id,
+        date: m.sortDate,
+        summary: m.title,
+        description: `${m.dateLabel} — ${m.action}`,
+        url: m.portalUrl,
+      })),
+      'tafe-2027-key-dates.ics',
+    );
+  };
+
   return (
     <>
       <div className="page-header">
@@ -40,9 +54,15 @@ export function TimelineView({ completedMilestones, onToggleMilestone }: Props) 
             <strong className="mono">12/2027</strong>. Mark milestones complete as you execute.
           </p>
         </div>
-        <span className="badge badge-ochre mono">
-          {doneCount} / {TIMELINE_MILESTONES.length} COMPLETE
-        </span>
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+          <span className="badge badge-ochre mono">
+            {doneCount} / {TIMELINE_MILESTONES.length} COMPLETE
+          </span>
+          <button type="button" className="btn btn-sm" onClick={handleExportIcs}>
+            <CalendarIcon size={14} />
+            Export .ics
+          </button>
+        </div>
       </div>
 
       <div className="tab-strip" role="group" aria-label="Filter timeline by category">
