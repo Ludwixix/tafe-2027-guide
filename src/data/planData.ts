@@ -1321,7 +1321,7 @@ export const COURSE_DEEP_DIVES: Record<string, CourseDeepDive> = {
     headline:
       'Electrician pathway: a 9-week pre-apprenticeship then a 4-year apprenticeship — the employer contract is the real gate.',
     structure:
-      'UEE22025 (AQF 2, 9 wks FT / 18 wks PT) → UEE30820 (AQF 3, 4-yr apprenticeship). Representative units: UEECD0007, UEECD0038, CPCWHS1001, UEECD0046, UEERE0087.',
+      'UEE22025 (AQF 2, 9 wks FT / 18 wks PT) → UEE30820 (AQF 3, 4-yr apprenticeship). Core: UEECD0007, UEECD0038, CPCWHS1001, UEECD0046, UEECD0009, UEERE0087, UEECD0021, UEECD0052.',
     delivery: 'Holmesglen Moorabbin; UEE30820 is employer-based.',
     fees: [
       'UEE22025: Free TAFE, or $2,280 Skills First / $456 concession + $240 materials.',
@@ -1337,6 +1337,7 @@ export const COURSE_DEEP_DIVES: Record<string, CourseDeepDive> = {
     tips: [
       'The apprenticeship clock starts with a signed employer contract (Delta number), not after the Cert II.',
       'Taking the Free TAFE pre-apprenticeship can consume your one Free TAFE entitlement; paying the $456 concession preserves it.',
+      'PPE adds ~$200–$250 (steel-capped boots, safety pants, glasses, work shirt).',
     ],
     unverified: ['2027 UEE22025 intake dates — the page says no longer accepting new applications.'],
   },
