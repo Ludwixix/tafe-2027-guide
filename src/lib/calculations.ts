@@ -240,7 +240,7 @@ export function evaluateWorkRefusalGate(input: WorkRefusalInput): WorkRefusalVer
   }
   if (input.distanceKm > 25) {
     reasons.push(
-      `Commute (${input.distanceKm} km) exceeds inner-south/metro comfort radius from Inner-South Melbourne (<= 15 km preferred).`,
+      `Commute (${input.distanceKm} km) exceeds the 25 km hard cap from Inner-South Melbourne (<= ${PLAN_META.nearRadiusKm} km preferred).`,
     );
   }
 

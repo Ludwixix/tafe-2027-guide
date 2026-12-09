@@ -7,6 +7,7 @@ import {
   type ContingencyScenario,
 } from '../data/planData';
 import { daysBetween } from '../lib/calculations';
+import { localIsoDate } from '../lib/date';
 import {
   ArrowRightIcon,
   CompassIcon,
@@ -56,7 +57,7 @@ export function MissionControlView({
   const scenario =
     CONTINGENCY_SCENARIOS.find((s) => s.id === activeScenario) ?? CONTINGENCY_SCENARIOS[0];
 
-  const todayIso = new Date().toISOString().slice(0, 10);
+  const todayIso = localIsoDate();
   const refIso = todayIso >= PLAN_META.anchorDate ? todayIso : PLAN_META.anchorDate;
 
   const ringRadius = 56;

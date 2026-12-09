@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useRef, useState, type ChangeEvent } from 'react';
 import {
   CAMPUS_ROUTES,
   CREDENTIAL_AUDIT,
@@ -9,6 +9,7 @@ import {
   type CredentialItem,
 } from '../data/planData';
 import type { NavigatorState } from '../hooks/usePersistentState';
+import { localIsoDate } from '../lib/date';
 import {
   DownloadIcon,
   MapPinIcon,
@@ -19,7 +20,7 @@ import {
 
 interface Props {
   state: NavigatorState;
-  onImportState: (imported: Partial<NavigatorState>) => void;
+  onImportState: (imported: unknown) => void;
   onResetProgress: () => void;
 }
 
@@ -37,25 +38,35 @@ export function LogisticsDossierView({ state, onImportState, onResetProgress }: 
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `tafe-2027-guide-backup-${new Date().toISOString().slice(0, 10)}.json`;
-    a.click();
-    URL.revokeObjectURL(url);
+    a.download = `tafe-2027-guide-backup-${localIsoDate()}.json`;
+    try {
+      document.body.appendChild(a);
+      a.click();
+    } finally {
+      a.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
   }
 
-  function handleFileSelected(e: React.ChangeEvent<HTMLInputElement>) {
+  function handleFileSelected(e: ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
+    e.target.value = '';
     if (!file) return;
+    const ok = window.confirm(
+      'Importing a backup overwrites your current checklists, notes and simulator settings. Continue?',
+    );
+    if (!ok) return;
     const reader = new FileReader();
+    reader.onerror = () => window.alert('Import failed: could not read the file.');
     reader.onload = () => {
       try {
-        const parsed = JSON.parse(String(reader.result)) as Partial<NavigatorState>;
+        const parsed = JSON.parse(String(reader.result)) as unknown;
         onImportState(parsed);
       } catch {
-        // Handled silently if invalid JSON
+        window.alert('Import failed: invalid backup file.');
       }
     };
     reader.readAsText(file);
-    e.target.value = '';
   }
 
   return (
@@ -84,11 +95,11 @@ export function LogisticsDossierView({ state, onImportState, onResetProgress }: 
           <table className="data-table">
             <thead>
               <tr>
-                <th>Campus &amp; Course</th>
-                <th>Dist.</th>
-                <th>PTV Route</th>
-                <th>personal vehicle &amp; Parking</th>
-                <th>Verdict</th>
+                <th scope="col">Campus &amp; Course</th>
+                <th scope="col">Dist.</th>
+                <th scope="col">PTV Route</th>
+                <th scope="col">personal vehicle &amp; Parking</th>
+                <th scope="col">Verdict</th>
               </tr>
             </thead>
             <tbody>
@@ -206,11 +217,11 @@ export function LogisticsDossierView({ state, onImportState, onResetProgress }: 
           <table className="data-table">
             <thead>
               <tr>
-                <th>Date</th>
-                <th>Ticket &amp; Unit</th>
-                <th>Provider / Location</th>
-                <th>Cost</th>
-                <th>Status &amp; Notes</th>
+                <th scope="col">Date</th>
+                <th scope="col">Ticket &amp; Unit</th>
+                <th scope="col">Provider / Location</th>
+                <th scope="col">Cost</th>
+                <th scope="col">Status &amp; Notes</th>
               </tr>
             </thead>
             <tbody>
@@ -270,10 +281,10 @@ export function LogisticsDossierView({ state, onImportState, onResetProgress }: 
           <table className="data-table">
             <thead>
               <tr>
-                <th>Prior Record</th>
-                <th>Units / Package</th>
-                <th>Transfer Verdict</th>
-                <th>Actionable Guidance</th>
+                <th scope="col">Prior Record</th>
+                <th scope="col">Units / Package</th>
+                <th scope="col">Transfer Verdict</th>
+                <th scope="col">Actionable Guidance</th>
               </tr>
             </thead>
             <tbody>
@@ -313,7 +324,7 @@ export function LogisticsDossierView({ state, onImportState, onResetProgress }: 
       <section className="grid-2">
         <article className="card">
           <h2 className="card-title" style={{ marginBottom: 12 }}>
-            Verified Research Vault (`/Users/s/2027`)
+            Verified Research Vault (/Users/s/2027)
           </h2>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             {SOURCE_DOCS.map((doc) => (
@@ -343,7 +354,7 @@ export function LogisticsDossierView({ state, onImportState, onResetProgress }: 
           <h2 className="card-title">Backup &amp; Privacy Controls</h2>
           <p style={{ fontSize: '0.86rem', color: 'var(--ink-secondary)' }}>
             All gate checklists, reference notes, timeline progress, and simulator sliders stay{' '}
-            <strong>100% local in your browser</strong> (`localStorage`) — zero cloud tracking or
+            <strong>100% local in your browser</strong> (<code>localStorage</code>) — zero cloud tracking or
             external upload. Export a JSON snapshot anytime.
           </p>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
@@ -366,7 +377,15 @@ export function LogisticsDossierView({ state, onImportState, onResetProgress }: 
               onChange={handleFileSelected}
               style={{ display: 'none' }}
             />
-            <button type="button" className="btn btn-ghost" onClick={onResetProgress}>
+            <button
+              type="button"
+              className="btn btn-ghost"
+              onClick={() => {
+                if (window.confirm('Reset all checklists, notes and simulator settings to baseline?')) {
+                  onResetProgress();
+                }
+              }}
+            >
               <RotateCcwIcon size={15} />
               Reset Checklists
             </button>

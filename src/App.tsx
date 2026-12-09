@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { CashflowView } from './components/CashflowView';
 import { ComparatorView } from './components/ComparatorView';
 import { GatesView } from './components/GatesView';
@@ -18,10 +18,11 @@ import { TimelineView } from './components/TimelineView';
 import { PLAN_META, PRE_ENROLMENT_GATES, TIMELINE_MILESTONES } from './data/planData';
 import {
   DEFAULT_STATE,
+  sanitizeNavigatorState,
   useNavigatorState,
-  type NavigatorState,
 } from './hooks/usePersistentState';
 import { daysBetween } from './lib/calculations';
+import { localIsoDate } from './lib/date';
 
 const NAV_ITEMS: Array<{
   id: ViewId;
@@ -42,6 +43,7 @@ export function App() {
   const { state, setState } = useNavigatorState();
   const [view, setView] = useState<ViewId>('mission');
   const [toast, setToast] = useState<string>('');
+  const mainRef = useRef<HTMLElement | null>(null);
 
   const showToast = useCallback((msg: string) => {
     setToast(msg);
@@ -68,8 +70,11 @@ export function App() {
       }
       const match = NAV_ITEMS.find((item) => item.keyHint === e.key);
       if (match) {
+        if (e.repeat) return;
         setView(match.id);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+        requestAnimationFrame(() => mainRef.current?.focus());
       }
     }
     window.addEventListener('keydown', onKeyDown);
@@ -83,13 +88,15 @@ export function App() {
     (m) => state.completedMilestones[m.id],
   ).length;
 
-  const todayIso = new Date().toISOString().slice(0, 10);
+  const todayIso = localIsoDate();
   const refIso = todayIso >= PLAN_META.anchorDate ? todayIso : PLAN_META.anchorDate;
   const daysToStart = daysBetween(refIso, '2027-02-08');
 
   const navigate = (next: ViewId) => {
     setView(next);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    requestAnimationFrame(() => mainRef.current?.focus());
   };
 
   const toggleTheme = () => {
@@ -126,13 +133,8 @@ export function App() {
     }));
   };
 
-  const handleImport = (imported: Partial<NavigatorState>) => {
-    setState((prev) => ({
-      ...prev,
-      ...imported,
-      weights: { ...prev.weights, ...(imported.weights ?? {}) },
-      cashflow: { ...prev.cashflow, ...(imported.cashflow ?? {}) },
-    }));
+  const handleImport = (imported: unknown) => {
+    setState((prev) => sanitizeNavigatorState(imported, prev));
     showToast('Progress backup imported.');
   };
 
@@ -245,7 +247,7 @@ export function App() {
             </div>
           </header>
 
-          <main id="main-content" className="content-wrap">
+          <main id="main-content" ref={mainRef} tabIndex={-1} className="content-wrap">
             {view === 'mission' && (
               <MissionControlView
                 checkedSubsteps={state.checkedSubsteps}

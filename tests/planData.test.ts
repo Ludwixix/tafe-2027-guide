@@ -4,6 +4,8 @@ import {
   CREDENTIAL_AUDIT,
   PLAN_META,
   PRE_ENROLMENT_GATES,
+  TICKET_BOOKINGS,
+  TICKET_OUTLAY,
   TIMELINE_MILESTONES,
 } from '../src/data/planData';
 import {
@@ -154,5 +156,39 @@ describe('Cashflow Simulator & Work-Refusal Gate Math', () => {
 
   it('calculates exact anchor-to-milestone days (08/12/2026 to 08/02/2027 = 62 days)', () => {
     expect(daysBetween(PLAN_META.anchorDate, '2027-02-08')).toBe(62);
+  });
+});
+
+describe('Ticket plan & structural invariants', () => {
+  it('keeps ticket ids unique and statuses valid', () => {
+    const ids = TICKET_BOOKINGS.map((t) => t.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const t of TICKET_BOOKINGS) {
+      expect(['registered', 'planned', 'blocked', 'done']).toContain(t.status);
+      expect(t.note.length).toBeGreaterThan(0);
+    }
+    expect(TICKET_BOOKINGS.find((t) => t.id === 'tk-whitecard')?.status).toBe('registered');
+  });
+
+  it('keeps the outlay figures consistent', () => {
+    expect(TICKET_OUTLAY.lean).toContain('$889');
+    expect(TICKET_OUTLAY.lean).toContain('$919');
+    expect(TICKET_OUTLAY.full).toContain('$1,684');
+  });
+
+  it('has unique gate, substep, milestone and pathway identifiers', () => {
+    expect(PRE_ENROLMENT_GATES.map((g) => g.number)).toEqual([1, 2, 3, 4, 5]);
+    const substepIds = PRE_ENROLMENT_GATES.flatMap((g) => g.substeps.map((s) => s.id));
+    expect(new Set(substepIds).size).toBe(substepIds.length);
+
+    const milestoneIds = TIMELINE_MILESTONES.map((m) => m.id);
+    expect(new Set(milestoneIds).size).toBe(milestoneIds.length);
+    const dates = TIMELINE_MILESTONES.map((m) => m.sortDate);
+    expect([...dates].sort()).toEqual(dates);
+
+    const pids = COURSE_PATHWAYS.map((c) => c.id);
+    expect(new Set(pids).size).toBe(pids.length);
+    const ranks = COURSE_PATHWAYS.map((c) => c.rank).sort((a, b) => a - b);
+    expect(ranks).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
   });
 });

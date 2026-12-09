@@ -209,8 +209,9 @@ export function ComparatorView({ weights, onUpdateWeights }: Props) {
 
       {/* COURSE CARDS */}
       <section style={{ display: 'flex', flexDirection: 'column', gap: 12 }} aria-label="Evaluated TAFE pathways">
-        {visible.map((c, idx) => {
+        {visible.map((c) => {
           const isExpanded = expandedId === c.id;
+          const globalRank = ranked.findIndex((x) => x.id === c.id) + 1;
           return (
             <article
               key={c.id}
@@ -230,7 +231,7 @@ export function ComparatorView({ weights, onUpdateWeights }: Props) {
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 5, minWidth: 0 }}>
                   <div style={{ display: 'flex', gap: 7, flexWrap: 'wrap', alignItems: 'center' }}>
                     <span className="mono" style={{ fontSize: '0.76rem', color: 'var(--ink-muted)' }}>
-                      #{idx + 1} · {c.id}
+                      #{globalRank} · {c.id}
                     </span>
                     <span className={`badge ${tierBadgeClass(c.tier)}`}>{c.tierLabel}</span>
                     <span className="badge badge-neutral mono">{c.gate}</span>

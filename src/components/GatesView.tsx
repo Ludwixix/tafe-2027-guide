@@ -42,8 +42,9 @@ export function GatesView({
           <div className="page-eyebrow mono">DO NOT PAY TUITION UNTIL ALL 5 CLEAR</div>
           <h1 className="page-title">Pre-Enrolment Verification Gates</h1>
           <p className="page-desc">
-            Complete between <strong className="mono">09/12/2026</strong> and{' '}
-            <strong className="mono">15/01/2027</strong>. Checking every substep automatically marks
+            Gates 1–3 by <strong className="mono">15/01/2027</strong>; Gate 4 by{' '}
+            <strong className="mono">22/01/2027</strong>; Gate 5 by{' '}
+            <strong className="mono">23/01/2027</strong>. Checking every substep automatically marks
             a gate cleared and saves your reference notes locally.
           </p>
         </div>

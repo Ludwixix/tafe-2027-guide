@@ -8,7 +8,7 @@ interface Props {
 }
 
 const CATEGORIES: Array<{ id: 'all' | TimelineMilestone['category']; label: string }> = [
-  { id: 'all', label: 'All (12)' },
+  { id: 'all', label: `All (${TIMELINE_MILESTONES.length})` },
   { id: 'urgent', label: 'Urgent Dec' },
   { id: 'enrolment', label: 'RMIT Enrolment' },
   { id: 'financial', label: 'Centrelink / Census' },
@@ -20,10 +20,11 @@ const CATEGORIES: Array<{ id: 'all' | TimelineMilestone['category']; label: stri
 export function TimelineView({ completedMilestones, onToggleMilestone }: Props) {
   const [filter, setFilter] = useState<'all' | TimelineMilestone['category']>('all');
 
-  const visible =
-    filter === 'all'
+  const visible = [
+    ...(filter === 'all'
       ? TIMELINE_MILESTONES
-      : TIMELINE_MILESTONES.filter((m) => m.category === filter);
+      : TIMELINE_MILESTONES.filter((m) => m.category === filter)),
+  ].sort((a, b) => a.sortDate.localeCompare(b.sortDate));
 
   const doneCount = TIMELINE_MILESTONES.filter((m) => completedMilestones[m.id]).length;
 
