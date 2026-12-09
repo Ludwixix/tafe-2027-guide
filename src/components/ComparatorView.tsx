@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import {
+  COURSE_DEEP_DIVES,
   COURSE_PATHWAYS,
   RUBRIC_DIMENSIONS,
   type ShortlistTier,
@@ -212,6 +213,7 @@ export function ComparatorView({ weights, onUpdateWeights }: Props) {
         {visible.map((c) => {
           const isExpanded = expandedId === c.id;
           const globalRank = ranked.findIndex((x) => x.id === c.id) + 1;
+          const deep = COURSE_DEEP_DIVES[c.id];
           return (
             <article
               key={c.id}
@@ -365,6 +367,78 @@ export function ComparatorView({ weights, onUpdateWeights }: Props) {
                       </a>
                     ))}
                   </div>
+
+                  {deep && (
+                    <div className="callout" style={{ marginTop: 4 }}>
+                      <div
+                        className="mono"
+                        style={{ fontSize: '0.72rem', color: 'var(--ink-muted)' }}
+                      >
+                        DEEP DIVE — VERIFIED
+                      </div>
+                      <p style={{ marginTop: 6 }}>
+                        <strong>{deep.headline}</strong>
+                      </p>
+                      {deep.structure && (
+                        <p style={{ marginTop: 8 }}>
+                          <strong>Structure:</strong> {deep.structure}
+                        </p>
+                      )}
+                      {deep.delivery && (
+                        <p style={{ marginTop: 6 }}>
+                          <strong>Delivery:</strong> {deep.delivery}
+                        </p>
+                      )}
+                      {deep.fees && deep.fees.length > 0 && (
+                        <div style={{ marginTop: 8 }}>
+                          <strong>Fees &amp; funding</strong>
+                          <ul style={{ marginTop: 4 }}>
+                            {deep.fees.map((f) => (
+                              <li key={f}>{f}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+                      {deep.timeline && deep.timeline.length > 0 && (
+                        <div style={{ marginTop: 8 }}>
+                          <strong>2027 timeline</strong>
+                          <ul style={{ marginTop: 4 }}>
+                            {deep.timeline.map((t) => (
+                              <li key={t}>{t}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+                      {deep.outcomes && deep.outcomes.length > 0 && (
+                        <div style={{ marginTop: 8 }}>
+                          <strong>Outcomes</strong>
+                          <ul style={{ marginTop: 4 }}>
+                            {deep.outcomes.map((o) => (
+                              <li key={o.role}>
+                                {o.role}
+                                {o.salary ? ` — ${o.salary}` : ''}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+                      {deep.tips && deep.tips.length > 0 && (
+                        <div style={{ marginTop: 8 }}>
+                          <strong>Tips &amp; gotchas</strong>
+                          <ul style={{ marginTop: 4 }}>
+                            {deep.tips.map((t) => (
+                              <li key={t}>{t}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+                      {deep.unverified && deep.unverified.length > 0 && (
+                        <p style={{ marginTop: 8, fontSize: '0.8rem', color: 'var(--ink-muted)' }}>
+                          <em>Unverified: {deep.unverified.join(' ')}</em>
+                        </p>
+                      )}
+                    </div>
+                  )}
                 </div>
               )}
             </article>

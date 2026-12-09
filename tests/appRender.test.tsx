@@ -60,6 +60,8 @@ describe('All 6 Navigator Views Render Cleanly', () => {
     expect(html).toContain('MEM50222');
     expect(html).toContain('UEE22025');
     expect(html).toContain('Tune Rubric Weights');
+    expect(html).toContain('DEEP DIVE — VERIFIED');
+    expect(html).toContain('Bundoora field days');
   });
 
   it('renders CashflowView with Stage 1 concession math and apprentice comparisons', () => {

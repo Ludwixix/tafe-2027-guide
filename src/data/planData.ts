@@ -601,7 +601,7 @@ export const COURSE_PATHWAYS: CoursePathway[] = [
     commuteSummary: '20–30 min drive along Nepean Hwy / South Rd',
     duration: 'UEE22025: 9 wks FT / 18 wks PT → UEE30820: 4 yrs Apprenticeship',
     delivery: 'UEE22025 PT: Tue & Thu 5:30–9:00 pm + Sat 8:00 am–3:30 pm (collides w/ Sat shifts)',
-    intake2027: 'UEE22025: Feb, Apr, Jul, Oct 2027; UEE30820: Monthly employer-contract intakes',
+    intake2027: '⚠️ UEE22025 page says no longer accepting new applications — call Holmesglen 1300 639 888; UEE30820: monthly employer-contract intakes',
     freeTafeStatus: 'UEE22025 Free TAFE ($0 — consumes 1-Free-TAFE limit! Priority Pathways exclude pre-apprenticeships)',
     tuitionSummary: 'UEE22025: $0 FT or $456 conc. / $2,280 SF + $240 mat. + $85/sem GSF; UEE30820: $7,196 SF ($1,440 conc.)',
     cashflowReality:
@@ -1220,6 +1220,295 @@ export const CONTINGENCY_SCENARIOS: ContingencyScenario[] = [
     recommendedStudyPath: 'Finish CPP41721 (Jun 2027) → CPP50121 Part-Time (Jul 2027 / Feb 2028)',
   },
 ];
+
+export interface CourseDeepDive {
+  id: string;
+  headline: string;
+  structure?: string;
+  delivery?: string;
+  fees?: string[];
+  timeline?: string[];
+  outcomes?: Array<{ role: string; salary?: string }>;
+  tips?: string[];
+  unverified?: string[];
+}
+
+export const COURSE_DEEP_DIVES: Record<string, CourseDeepDive> = {
+  B5: {
+    id: 'B5',
+    headline:
+      'RMIT’s AQF 4 → 5 surveying pathway: a 6-month Certificate IV then a 1-year Diploma, with two Bundoora field days a week and guaranteed entry between them.',
+    structure:
+      'Cert IV CPP41721 = 15 units (3 core + 12 electives; Surveying needs ≥6 Group A). Core as delivered: CPPSSI3020, CPPSSI4025, CPPSSI4036. Diploma CPP50121 = 16 units (8 core + 8 electives); core as delivered: CPPSSI5047, 5048, 5053, 5054, 5058, 5065, 5061, 5057 (RMIT plans C4417 / C5416).',
+    delivery:
+      'Cert IV: 2 practical field days at Bundoora + 2 online classwork days each week, plus take-home study. Diploma: City + Bundoora, one practical day a week and WIL project work. Learn total station and GNSS capture, set-out, GIS, CAD drawings, plans of survey, map production and image processing.',
+    fees: [
+      'Cert IV (Skills First): $6,750 tuition or $1,350 concession; SSAF $193 / $97.90; compulsory $335 HP Prime + Quickclose kit → ~$7,278 or ~$1,783.',
+      'Diploma (Skills First): $12,000 + $386 SSAF + $335 kit → ~$12,721; full fee ~$20,471. VSL cap $19,984.',
+      'Not named on the Free TAFE list — budget for Skills First fees.',
+    ],
+    timeline: [
+      'Apply from 03/08/2026 via RMIT Direct (VTAC code 3200372114 if applying through VTAC).',
+      'Orientation 01–05/02/2027; Semester 1 classes start 08/02/2027.',
+      'Last day to add Sem 1 classes 19/02/2027; Sem 1 census (debt cliff) 31/03/2027.',
+      'Cert IV finishes ~July; Diploma Semester 2 classes start 12/07/2027 (Sem 2 census 31/08/2027), or start the Diploma in Sem 1 2028.',
+    ],
+    outcomes: [
+      { role: 'Survey Technician', salary: '~$93k advertised (SEEK, Dec 2026)' },
+      { role: 'Engineering Surveyor', salary: '~$120k advertised (SEEK, Dec 2026)' },
+      { role: 'GIS / GPS Officer', salary: 'By industry: Mining $135k, Construction $104k, Gov/Defence $101k' },
+    ],
+    tips: [
+      'The $335 HP Prime + Quickclose kit is compulsory, not optional.',
+      'Field days are fixed (2/week Cert IV, 1/week Diploma) — roster work around them.',
+      'Census (31/03 and 31/08) is the debt cliff; last day to add Sem 1 is 19/02.',
+      'Apply early — RMIT closes applications when places fill.',
+      'VSL cap ($19,984) barely exceeds the full Diploma fee ($19,750) — confirm eligibility first.',
+      'For credit/RPL, lodge full syllabi (topics, outcomes, assessment weightings), not just transcripts.',
+      'Maths drives attrition — refresh algebra, trigonometry and coordinate geometry before February.',
+      'No registration is needed to work as a technician; cadastral sign-off must be by a registered surveyor.',
+    ],
+    unverified: [
+      'English entry requirement not published on the RMIT page.',
+      'AutoCAD / Civil 3D / 12d are not named by RMIT (page says “computer-aided drawings” and “spatial software”).',
+      'Diploma concession rate not shown in the 2027 table.',
+      'Free TAFE absence checked on the landing page only.',
+      'SSSI / Surveyor Registration Board sites were unreachable at research time.',
+    ],
+  },
+  A1: {
+    id: 'A1',
+    headline:
+      'Swinburne Advanced Diploma of Engineering Technology (Electrical) — a controls/SCADA technician pathway, not an electrician licence.',
+    structure:
+      'AQF 6, 2 years FT or equivalent PT. Representative units: UEECD0003, UEEEL0079, UEEIC0013, UEEIC0014, UEEIC0015.',
+    delivery: 'Mixed face-to-face, labs and online at Hawthorn.',
+    fees: [
+      'Skills First $16,130; full fee $20,950; VSL cap $19,984; SSAF $386.',
+      'Not Free TAFE.',
+    ],
+    timeline: ['Starts 01/03/2027; apply by 24/02/2027 (direct, or VTAC 3400271114).'],
+    outcomes: [
+      { role: 'Electrical / engineering technician', salary: 'SEEK electrical engineer median ~$117.5k' },
+    ],
+    tips: [
+      'This does not grant an A-Grade electrician licence — it is a controls/SCADA technician path.',
+      'Budget the $16,130 Skills First fee (full $20,950) or use the $19,984 VSL; confirm the part-time timetable.',
+    ],
+  },
+  B4: {
+    id: 'B4',
+    headline:
+      'Swinburne Diploma of Engineering Technology (Mechatronics) — fast, full-fee, with four intakes a year.',
+    structure:
+      'AQF 5, 12 months FT or PT. Representative units: MEM16006, MEM30012, MEM09229, MEM30031, MEM23003.',
+    delivery: 'Daytime labs at Hawthorn.',
+    fees: ['Full fee $12,900 + SSAF $386; no Skills First place.'],
+    timeline: [
+      'Four 2027 intakes: 01/03 (apply 24/02), 03/05 (28/04), 26/07 (21/07), 04/10 (29/09).',
+    ],
+    outcomes: [
+      { role: 'Automation / robotics / manufacturing technician', salary: 'SEEK mechatronics engineer median ~$90k' },
+    ],
+    tips: [
+      'Use code MEM50222 on forms; the page title is “Diploma of Engineering – Technical (Mechatronics)”.',
+      'Full-fee only — confirm the VSL amount and cap before census.',
+    ],
+    unverified: ['VSL amount not published on the course page.'],
+  },
+  B1: {
+    id: 'B1',
+    headline:
+      'Electrician pathway: a 9-week pre-apprenticeship then a 4-year apprenticeship — the employer contract is the real gate.',
+    structure:
+      'UEE22025 (AQF 2, 9 wks FT / 18 wks PT) → UEE30820 (AQF 3, 4-yr apprenticeship). Representative units: UEECD0007, UEECD0038, CPCWHS1001, UEECD0046, UEERE0087.',
+    delivery: 'Holmesglen Moorabbin; UEE30820 is employer-based.',
+    fees: [
+      'UEE22025: Free TAFE, or $2,280 Skills First / $456 concession + $240 materials.',
+      'UEE30820: $7,196 Skills First / $1,440 concession + $490 materials.',
+    ],
+    timeline: [
+      'UEE30820: rolling, monthly employer-contract intakes.',
+      '⚠️ Holmesglen’s UEE22025 page currently says it is no longer accepting new applications — confirm 2027 intake by phone (1300 639 888).',
+    ],
+    outcomes: [
+      { role: 'Electrician (after apprenticeship)', salary: 'SEEK electrician median ~$110k' },
+    ],
+    tips: [
+      'The apprenticeship clock starts with a signed employer contract (Delta number), not after the Cert II.',
+      'Taking the Free TAFE pre-apprenticeship can consume your one Free TAFE entitlement; paying the $456 concession preserves it.',
+    ],
+    unverified: ['2027 UEE22025 intake dates — the page says no longer accepting new applications.'],
+  },
+  B2: {
+    id: 'B2',
+    headline:
+      'Commercial HVAC/refrigeration apprenticeship — compare RMIT and Box Hill; Box Hill is far cheaper for the same code.',
+    structure:
+      'UEE32225 (AQF 3), ~4 yrs FT (RMIT, 1,254 nominal hrs) or 3.5 yrs PT (Box Hill). Skills: refrigeration cycle, refrigerant handling, electrical control, commissioning, ARC licence.',
+    delivery: 'RMIT Melbourne City or Box Hill; apprenticeship-based.',
+    fees: [
+      'RMIT Skills First $15,000 / $3,000 concession + SSAF $677.16.',
+      'Box Hill 2027 apprenticeship $3,469 / $693 concession + $554 initial + $328 annual materials. No Free TAFE.',
+    ],
+    timeline: [
+      'Box Hill starts 28/01/2027, apply by 03/02/2027 (Thursday PT); RMIT rolling via Apprenticeship Network.',
+    ],
+    outcomes: [
+      { role: 'Refrigeration / air-conditioning mechanic', salary: 'SEEK air-conditioning technician median ~$97.5k' },
+    ],
+    tips: [
+      'The training contract (employer sponsor) is the real gate, not the TAFE application.',
+      'Graduates still need the ARC refrigerant handling licence.',
+    ],
+  },
+  B6: {
+    id: 'B6',
+    headline:
+      'Building & construction vs BIM: CPC50220 is site management; 22627VIC is design/BIM and not Free TAFE.',
+    structure:
+      'CPC50220 (AQF 5): CPCCBC4012, 4014, 4001, 4053, 4009. 22627VIC (AQF 6): VU23454, VU23456, VU23442, VU23449.',
+    delivery: 'Holmesglen Chadstone; CPC50220 PT/blended, 22627VIC on campus.',
+    fees: [
+      'CPC50220: Free TAFE ($0 + $165 activities + $85/sem GSF); otherwise $16,170 Skills First / $34,540 full.',
+      '22627VIC: full $33,794 + $165 + GSF; no Free TAFE.',
+    ],
+    timeline: [
+      'CPC50220 assessment blocks align to Feb/Apr/Jul/Oct; 22627VIC Feb/Jul. Exact 2027 dates not published.',
+    ],
+    outcomes: [
+      { role: 'Site supervisor / estimator / contract administrator', salary: 'SEEK construction manager median ~$180k' },
+      { role: 'BIM / architectural technician (22627VIC)', salary: 'SEEK building designer median ~$90k' },
+    ],
+    tips: [
+      'The CPC50220 blended stream is experience-gated (3 yrs supervisory) — otherwise take the classroom stream.',
+      'Pick by career target: site management (CPC50220) vs design/BIM (22627VIC).',
+    ],
+    unverified: ['Exact 2027 intake dates for both codes.'],
+  },
+  A3: {
+    id: 'A3',
+    headline:
+      'Fibre/cabling bolt-on or fuller telecoms qualification — the 2-day unit only upgrades ACMA registration with a TITAB lodgement.',
+    structure:
+      'ICTCBL322 (single unit, 2 days) or ICT30524 (AQF 3, 52 weeks, 16 units). Representative core: ICTTEN317, ICTTEN315, ICTTEN208, ICTWHS204, ICTCBL247, plus ICTCBL322.',
+    delivery: 'Future Skills Training, North Melbourne; face-to-face.',
+    fees: [
+      'ICTCBL322: $550; ICT30524: $6,500. Private fee-for-service — no Skills First/Free TAFE impact.',
+    ],
+    timeline: ['Rolling/book online; 2027 dates not published — enquire with FST.'],
+    outcomes: [
+      { role: 'Telecoms technician / fibre splicer / data-centre cabler', salary: 'SEEK telecommunications technician median ~$84.75k' },
+    ],
+    tips: [
+      'ICTCBL322 is a unit, not a qualification — you must also lodge the TITAB form and pay the TITAB fee.',
+      'The 52-week ICT30524 is the fuller pathway; the 2-day course is a bolt-on.',
+    ],
+    unverified: ['2027 intake dates.'],
+  },
+  A2: {
+    id: 'A2',
+    headline:
+      'Instrumentation/controls: RMIT has no direct entry — you need an employer apprenticeship; UEE40420 is post-trade only.',
+    structure:
+      'UEE42220 (AQF 4, 4-yr apprenticeship, 1,280 hrs) or UEE40420 (~70 hrs online + 1 week practical). Skills: process control, instrumentation calibration, PLC/SCADA, loop tuning, hazardous areas.',
+    delivery: 'RMIT Melbourne City; Volt Edge for UEE40420.',
+    fees: [
+      'UEE42220: $19,400 Skills First / $3,880 concession + SSAF $691.20; not VSL-eligible.',
+      'UEE40420: Volt Edge QLD-funded $400 / $280 concession; VIC commercial price not published.',
+    ],
+    timeline: ['Employer training contract, rolling — no public dates.'],
+    outcomes: [
+      { role: 'Instrumentation / controls technician', salary: 'SEEK instrumentation technician median ~$95k' },
+    ],
+    tips: [
+      'UEE40420 requires an A-Grade electrician licence — enforced, not advisory.',
+      'Without an employer sponsor, this pathway is blocked in 2027.',
+    ],
+    unverified: ['Volt Edge VIC commercial fee and Thomastown campus; exact 2027 dates.'],
+  },
+  A4: {
+    id: 'A4',
+    headline:
+      'Cyber security Cert IV — Free TAFE at Holmesglen only if you already hold ICT30120.',
+    structure:
+      '22603VIC (AQF 4), 1 yr FT / 2 yrs PT. Units: VU23213, VU23217, VU23223, VU23220, ICTPRG435.',
+    delivery: 'Holmesglen Chadstone (also Swinburne Hawthorn, RMIT City).',
+    fees: [
+      'Holmesglen Free TAFE ($0 + $250 materials + $85/sem GSF); otherwise $4,655 Skills First / $931 concession / $11,919 full.',
+      'Swinburne $6,090 Skills First / $13,400 full (not Free TAFE).',
+    ],
+    timeline: [
+      'Holmesglen Feb/Apr/Jul/Oct; Swinburne 01/03 (apply 24/02) and 02/08 (apply 28/07). Exact Holmesglen 2027 dates not published.',
+    ],
+    outcomes: [
+      { role: 'Junior cyber analyst / SOC technician', salary: 'SEEK cyber security analyst median ~$106k' },
+    ],
+    tips: [
+      'The Free TAFE place is conditional on holding ICT30120 — without it you pay $4,655.',
+      'Swinburne’s identical code is Skills First, not Free TAFE.',
+    ],
+    unverified: ['Exact Holmesglen 2027 intake dates.'],
+  },
+  B7: {
+    id: 'B7',
+    headline:
+      'Allied health assistance — tuition can be free, but placement compliance (WWCC, police check, immunisations, First Aid) is the bottleneck.',
+    structure:
+      'HLT43021 (AQF 4), 1 yr FT, 2.5 class days/wk. Units: HLTINF006, HLTAHA027, CHCCCS038, HLTWHS002, BSBMED301.',
+    delivery: 'Holmesglen Moorabbin; compulsory unpaid clinical placement.',
+    fees: [
+      'Free TAFE ($0 + $50 materials + $85/sem GSF); otherwise $4,444 Skills First / $889 concession / $23,937 full.',
+    ],
+    timeline: ['Feb/Jul/Apr pattern; exact 2027 dates not published.'],
+    outcomes: [
+      { role: 'Allied health assistant (therapy/physio/OT)', salary: 'SEEK allied health assistant median ~$70k; public Grade 3 ceiling ~$76.5k' },
+    ],
+    tips: [
+      'Start WWCC, police check, immunisations and HLTAID011 First Aid early — placement cannot start without them.',
+      'Free TAFE covers tuition only; the public pay ceiling still applies.',
+    ],
+    unverified: ['Exact 2027 intake dates; placement hours/compliance cost.'],
+  },
+  B8: {
+    id: 'B8',
+    headline:
+      'Laboratory techniques — four campus days a week for a year; not Free TAFE and no VSL.',
+    structure:
+      'MSL40122 (AQF 4), 1 yr FT, 34 teaching weeks. Units: MSL944002, MSL934008, MSL924005, MSL934009; electives MSL973028, MSL974034.',
+    delivery: 'Holmesglen Moorabbin, Mon/Tue/Thu/Fri (22+ hrs/wk).',
+    fees: [
+      '$4,290 Skills First / $858 concession / $17,765 full; + $85/sem GSF. No Free TAFE, no VSL.',
+    ],
+    timeline: ['February 2027 (provider page gives no exact date).'],
+    outcomes: [
+      { role: 'Pathology / medical lab assistant; food/pharma QC technician', salary: 'SEEK laboratory technician median ~$77.5k' },
+    ],
+    tips: [
+      'Four campus days a year makes this the least compatible with full-time work.',
+      'The fee is upfront — budget $4,290 or $858 with a concession card.',
+    ],
+    unverified: ['Exact Feb 2027 start date; ~$700 lab gear/immunisation estimate.'],
+  },
+  B3: {
+    id: 'B3',
+    headline:
+      'EV charging infrastructure — licence-gated: you must already be a qualified/A-Grade electrician.',
+    structure:
+      '22609VIC (1 day + pre-reading): VU23286 (design EVCI ≤22 kW), VU23287 (test/commission). AURSS00064 is a separate automotive EV skill set.',
+    delivery: 'Holmesglen Moorabbin; Solar Victoria/provider cohorts.',
+    fees: ['Free for eligible students via Solar Victoria funding; no tuition listed; no VSL.'],
+    timeline: ['Rolling cohorts; 2027 dates not published.'],
+    outcomes: [
+      { role: 'EV charging designer/commissioner (licensed)', salary: 'SEEK electrician median ~$110k (licensed)' },
+    ],
+    tips: [
+      'The A-Grade licence is checked with evidence before enrolment — not an entry-level solar course.',
+      'AURSS00064 is a separate automotive EV skill set for qualified mechanics.',
+    ],
+    unverified: ['2027 intake dates; AURSS00064 eligibility (training.gov.au returned a stub).'],
+  },
+};
 
 export const SOURCE_DOCS = [
   { file: 'README.md', title: 'Executive Summary & Quick Comparison', size: '9.4 KB' },

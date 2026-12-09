@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  COURSE_DEEP_DIVES,
   COURSE_PATHWAYS,
   CREDENTIAL_AUDIT,
   PLAN_META,
@@ -190,5 +191,22 @@ describe('Ticket plan & structural invariants', () => {
     expect(new Set(pids).size).toBe(pids.length);
     const ranks = COURSE_PATHWAYS.map((c) => c.rank).sort((a, b) => a - b);
     expect(ranks).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
+  });
+});
+
+describe('Course deep dives', () => {
+  it('cover all 12 pathways and ship a usable surveying deep dive', () => {
+    const ids = new Set(COURSE_PATHWAYS.map((c) => c.id));
+    for (const [id, d] of Object.entries(COURSE_DEEP_DIVES)) {
+      expect(ids.has(id)).toBe(true);
+      expect(d.headline.length).toBeGreaterThan(10);
+    }
+    for (const c of COURSE_PATHWAYS) {
+      expect(COURSE_DEEP_DIVES[c.id]).toBeTruthy();
+    }
+    const b5 = COURSE_DEEP_DIVES.B5;
+    expect(b5.tips?.length ?? 0).toBeGreaterThanOrEqual(5);
+    expect(b5.fees?.length ?? 0).toBeGreaterThanOrEqual(2);
+    expect(b5.timeline?.length ?? 0).toBeGreaterThanOrEqual(3);
   });
 });
