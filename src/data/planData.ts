@@ -101,6 +101,19 @@ export interface CredentialItem {
   name: string;
   detail: string;
   status: 'active' | 'expired' | 'verify' | 'never-claim';
+  rplNote?: string;
+}
+
+export interface TicketBooking {
+  id: string;
+  dateLabel: string;
+  ticket: string;
+  unit: string;
+  provider: string;
+  location: string;
+  cost: string;
+  status: 'registered' | 'planned' | 'blocked' | 'done';
+  note: string;
 }
 
 export interface RplRecord {
@@ -1033,6 +1046,69 @@ export const CREDENTIAL_AUDIT: CredentialItem[] = [
   },
 ];
 
+export const TICKET_OUTLAY = {
+  lean: '≈ $889–$919 (Utilities TTM $230 or STLI $260)',
+  full: '≈ $1,684 (full TC1+TMI1 $1,025)',
+} as const;
+
+export const TICKET_BOOKINGS: TicketBooking[] = [
+  {
+    id: 'tk-whitecard',
+    dateLabel: 'Thu 10 Dec 2026 · 09:00–16:00',
+    ticket: 'White Card',
+    unit: 'CPCWHS1001',
+    provider: 'Short Courses Australia',
+    location: 'L1, 350 Collins St, Melbourne CBD',
+    cost: '$100',
+    status: 'registered',
+    note: 'Registered — complete student-portal details before class. Same-day Statement of Attainment valid 60 days while card is posted.',
+  },
+  {
+    id: 'tk-gas',
+    dateLabel: 'Fri 11 Dec 2026 · 11:30–16:30',
+    ticket: 'Gas Test Atmospheres',
+    unit: 'MSMWHS217',
+    provider: 'Milcom Institute',
+    location: 'Truganina, VIC',
+    cost: '$165',
+    status: 'planned',
+    note: 'Half-day practical (telecom pits, hazardous atmospheres).',
+  },
+  {
+    id: 'tk-firstaid',
+    dateLabel: 'Sat 12 Dec 2026 · 09:00–13:00',
+    ticket: 'First Aid & CPR',
+    unit: 'HLTAID011 (incl. HLTAID009)',
+    provider: 'Australia Wide First Aid',
+    location: 'L8, 131 Queen St, Melbourne CBD',
+    cost: '$119',
+    status: 'planned',
+    note: 'Blended — finish online quiz by 23:59 Fri; same-day digital certificate.',
+  },
+  {
+    id: 'tk-ewp',
+    dateLabel: 'Mon 14 Dec 2026 · 08:00–15:30',
+    ticket: 'EWP Under 11m',
+    unit: 'RIIHAN301E / EWPA Yellow Card',
+    provider: 'Start Training',
+    location: '16 Enterprise Way, Sunshine West',
+    cost: '$275 (sale)',
+    status: 'planned',
+    note: '1-day practical: Boom <11m, Scissor Lift, Vertical Lift.',
+  },
+  {
+    id: 'tk-traffic',
+    dateLabel: 'Wed 16–Fri 18 Dec OR Mon 21 Dec 2026',
+    ticket: 'Traffic Control (VIC)',
+    unit: 'TC1+TMI1 (RIISS00058/60) · STLI · Utilities TTM — stream TBC',
+    provider: 'Short Courses Australia (Port Melbourne) OR Edway (CBD)',
+    location: 'Port Melbourne / Melbourne CBD',
+    cost: '$230–$1,025',
+    status: 'blocked',
+    note: 'Confirm the stream and employer letter with the employer before paying. Utilities TTM needs a signed employer letter + current White Card.',
+  },
+];
+
 export const RPL_RECORDS: RplRecord[] = [
   {
     id: 'rpl-whitecard',
@@ -1151,4 +1227,5 @@ export const SOURCE_DOCS = [
   { file: '02_course_evaluation_matrix.md', title: '12-Pathway Matrix & 2027 VIC TAFE Verification', size: '49.7 KB' },
   { file: '03_recommendation_and_rationale.md', title: '#1 Recommendation, Runner-Ups & Exclusions', size: '26.5 KB' },
   { file: '04_2027_enrolment_and_cashflow_plan.md', title: 'Gates, Timeline, Logistics, RPL & Cashflow', size: '25.0 KB' },
+  { file: '05_tickets_and_training_booking_plan.md', title: 'Melbourne Tickets & Training Booking Plan', size: '4.5 KB' },
 ] as const;

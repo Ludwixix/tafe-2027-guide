@@ -4,6 +4,8 @@ import {
   CREDENTIAL_AUDIT,
   RPL_RECORDS,
   SOURCE_DOCS,
+  TICKET_BOOKINGS,
+  TICKET_OUTLAY,
   type CredentialItem,
 } from '../data/planData';
 import type { NavigatorState } from '../hooks/usePersistentState';
@@ -183,6 +185,79 @@ export function LogisticsDossierView({ state, onImportState, onResetProgress }: 
               </div>
             );
           })}
+        </div>
+      </section>
+
+      {/* TICKETS & TRAINING BOOKING PLAN */}
+      <section className="card" aria-label="Melbourne tickets and training booking plan">
+        <div className="card-header">
+          <h2 className="card-title">
+            <ShieldCheckIcon size={18} />
+            Melbourne Tickets &amp; Training Booking Plan
+          </h2>
+          <span className="badge badge-neutral mono">TRACK B · FIELD READINESS · FROM 10/12/2026</span>
+        </div>
+        <p style={{ fontSize: '0.85rem', color: 'var(--ink-secondary)', marginTop: -4 }}>
+          Five field tickets for telecom/utility/construction work (separate from the 2027 TAFE study
+          pathway). Estimated outlay: <strong>{TICKET_OUTLAY.lean}</strong>, or{' '}
+          <strong>{TICKET_OUTLAY.full}</strong> with full Austroads TC1+TMI1.
+        </p>
+        <div className="table-wrap">
+          <table className="data-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Ticket &amp; Unit</th>
+                <th>Provider / Location</th>
+                <th>Cost</th>
+                <th>Status &amp; Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              {TICKET_BOOKINGS.map((t) => {
+                const cls =
+                  t.status === 'registered' || t.status === 'done'
+                    ? 'badge-ok'
+                    : t.status === 'blocked'
+                      ? 'badge-warn'
+                      : 'badge-info';
+                return (
+                  <tr key={t.id}>
+                    <td className="mono" style={{ fontSize: '0.78rem' }}>{t.dateLabel}</td>
+                    <td>
+                      <strong>{t.ticket}</strong>
+                      <div
+                        className="mono"
+                        style={{ fontSize: '0.75rem', color: 'var(--ink-muted)', marginTop: 2 }}
+                      >
+                        {t.unit}
+                      </div>
+                    </td>
+                    <td>
+                      {t.provider}
+                      <div style={{ fontSize: '0.76rem', color: 'var(--ink-muted)', marginTop: 2 }}>
+                        {t.location}
+                      </div>
+                    </td>
+                    <td className="mono">{t.cost}</td>
+                    <td>
+                      <span className={`badge mono ${cls}`}>{t.status.toUpperCase()}</span>
+                      <div
+                        style={{ fontSize: '0.77rem', color: 'var(--ink-secondary)', marginTop: 4 }}
+                      >
+                        {t.note}
+                      </div>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+        <div className="callout callout-warn" style={{ marginTop: 12 }}>
+          <strong>Before paying for Traffic Control / EWP:</strong> confirm the exact stream and unit
+          with the employer. Utilities TTM requires a signed employer letter + current White Card;
+          full TC1+TMI1 requires a 20-hour supervised live placement.
         </div>
       </section>
 
