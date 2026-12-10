@@ -405,10 +405,10 @@ export function CashflowView({ inputs, onChange }: Props) {
           <table className="data-table">
             <thead>
               <tr>
-                <th>Cost Item</th>
-                <th>Stage 1 (CPP41721, Feb–Jun)</th>
-                <th>Stage 2 (CPP50121, Jul 2027+)</th>
-                <th>Notes</th>
+                <th scope="col">Cost Item</th>
+                <th scope="col">Stage 1 (CPP41721, Feb–Jun)</th>
+                <th scope="col">Stage 2 (CPP50121, Jul 2027+)</th>
+                <th scope="col">Notes</th>
               </tr>
             </thead>
             <tbody>
