@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
 import {
   COURSE_DEEP_DIVES,
   COURSE_PATHWAYS,
@@ -251,7 +251,10 @@ export function ComparatorView({ weights, onUpdateWeights }: Props) {
           return (
             <article
               key={c.id}
-              className={`course-card ${c.tier === 'winner' ? 'is-winner' : ''}`}
+              className={`course-card ${c.tier === 'winner' ? 'is-winner' : ''} ${
+                isExpanded ? 'is-expanded' : ''
+              }`}
+              style={{ '--score-pct': `${Math.round(c.computedScore)}%` } as CSSProperties}
             >
               <div className="course-head">
                 <div className="score-box">
