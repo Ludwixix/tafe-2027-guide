@@ -15,7 +15,7 @@ import {
   ShieldCheckIcon,
 } from './Icons';
 
-export type ViewId = 'mission' | 'gates' | 'timeline' | 'compare' | 'cashflow' | 'dossier';
+export type ViewId = 'mission' | 'gates' | 'timeline' | 'compare' | 'cashflow' | 'dossier' | 'apply';
 
 interface Props {
   checkedSubsteps: Record<string, boolean>;

@@ -1,5 +1,6 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
+import { ApplicationPlanView } from '../src/components/ApplicationPlanView';
 import { CashflowView } from '../src/components/CashflowView';
 import { ComparatorView } from '../src/components/ComparatorView';
 import { GatesView } from '../src/components/GatesView';
@@ -64,6 +65,13 @@ describe('All 6 Navigator Views Render Cleanly', () => {
     expect(html).toContain('DEEP DIVE — VERIFIED 10/12/2026');
     expect(html).toContain('Search course');
     expect(html).toContain('Bundoora field days');
+  });
+
+  it('renders the Application Plan checklist', () => {
+    const html = renderToStaticMarkup(<ApplicationPlanView />);
+    expect(html).toContain('Application Plan');
+    expect(html).toContain('Lodge RMIT Direct application');
+    expect(html).toContain('TO DO');
   });
 
   it('renders CashflowView with Stage 1 concession math and apprentice comparisons', () => {

@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { ApplicationPlanView } from './components/ApplicationPlanView';
 import { CashflowView } from './components/CashflowView';
 import { ComparatorView } from './components/ComparatorView';
 import { GatesView } from './components/GatesView';
 import {
   CalendarIcon,
+  ClipboardIcon,
   CompassIcon,
   MapPinIcon,
   MoonIcon,
@@ -37,6 +39,7 @@ const NAV_ITEMS: Array<{
   { id: 'compare', label: '12-Course Matrix', shortLabel: 'Courses', keyHint: '4', Icon: SlidersIcon },
   { id: 'cashflow', label: 'Cashflow & Budget', shortLabel: 'Budget', keyHint: '5', Icon: WalletIcon },
   { id: 'dossier', label: 'Logistics & RPL', shortLabel: 'Dossier', keyHint: '6', Icon: MapPinIcon },
+  { id: 'apply', label: 'Application Plan', shortLabel: 'Apply', keyHint: '7', Icon: ClipboardIcon },
 ];
 
 export function App() {
@@ -301,6 +304,8 @@ export function App() {
                 onResetProgress={handleReset}
               />
             )}
+
+            {view === 'apply' && <ApplicationPlanView />}
           </main>
         </div>
       </div>
