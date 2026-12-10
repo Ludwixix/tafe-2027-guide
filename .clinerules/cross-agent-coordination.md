@@ -22,4 +22,9 @@ Rules:
 3. Claims expire (default 90 min); heartbeat or release so peers are not blocked.
 4. Never put credentials, tokens or personal data on the board.
 5. Stale claims from inactive agents are ignored; re-check with `status`.
+6. **Antigravity token budget:** it has a tight budget and often exhausts it.
+   Give it one narrow, self-contained job at a time (a single file, Doc or Gmail
+   query). Route long-context coding, synthesis and multi-file work to Cline,
+   Kilo or CodeGPT, and keep a fallback path.
 <!-- END agent-coord -->
+
