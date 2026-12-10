@@ -644,6 +644,15 @@ textarea {
   );
 }
 
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 28px;
+  border-style: dashed;
+}
+
 .card-header {
   display: flex;
   flex-wrap: wrap;

@@ -243,7 +243,48 @@ export function ComparatorView({ weights, onUpdateWeights }: Props) {
       </div>
 
       {/* COURSE CARDS */}
-      <section style={{ display: 'flex', flexDirection: 'column', gap: 12 }} aria-label="Evaluated TAFE pathways">
+      <div
+        className="mono"
+        style={{
+          display: 'flex',
+          gap: 12,
+          flexWrap: 'wrap',
+          fontSize: '0.72rem',
+          color: 'var(--ink-muted)',
+          letterSpacing: '0.08em',
+          textTransform: 'uppercase',
+        }}
+      >
+        <span>
+          Showing {visible.length} of {COURSE_PATHWAYS.length}
+        </span>
+        <span>· Verified 10/12/2026</span>
+      </div>
+
+      {visible.length === 0 ? (
+        <section className="card empty-state" role="status" aria-live="polite">
+          <div className="mono" style={{ color: 'var(--accent-ochre)' }}>
+            NO MATCHES
+          </div>
+          <h2 style={{ fontSize: '1.15rem' }}>No courses match these filters</h2>
+          <p style={{ color: 'var(--ink-secondary)', fontSize: '0.9rem' }}>
+            {query.trim() ? `Nothing matches “${query.trim()}”. ` : ''}
+            Clear the search or filters to see all {COURSE_PATHWAYS.length} pathways.
+          </p>
+          <button
+            type="button"
+            className="btn btn-sm"
+            onClick={() => {
+              setQuery('');
+              setBucketFilter('all');
+              setTierFilter('all');
+            }}
+          >
+            Clear filters
+          </button>
+        </section>
+      ) : (
+        <section style={{ display: 'flex', flexDirection: 'column', gap: 12 }} aria-label="Evaluated TAFE pathways">
         {visible.map((c) => {
           const isExpanded = expandedId === c.id;
           const globalRank = ranked.findIndex((x) => x.id === c.id) + 1;
@@ -485,7 +526,8 @@ export function ComparatorView({ weights, onUpdateWeights }: Props) {
             </article>
           );
         })}
-      </section>
+        </section>
+      )}
     </>
   );
 }
