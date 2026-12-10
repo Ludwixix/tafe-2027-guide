@@ -535,11 +535,26 @@ textarea {
 /* ==================== CARDS, HERO & GRIDS ==================== */
 
 .page-header {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
   gap: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.page-header::after {
+  content: '+';
+  position: absolute;
+  right: 0;
+  bottom: -9px;
+  padding: 0 6px;
+  background: var(--bg-canvas);
+  color: var(--accent-ochre);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
 }
 
 .page-eyebrow {
@@ -622,11 +637,27 @@ textarea {
   gap: 14px;
 }
 
+@media (min-width: 1100px) {
+  .grid-4 > *:nth-child(even) {
+    transform: translateY(14px);
+  }
+}
+
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.75fr);
+  grid-template-columns: minmax(0, 1.55fr) minmax(250px, 0.7fr);
   gap: 18px;
-  align-items: stretch;
+  align-items: start;
+}
+
+.hero-grid > .compass-card {
+  margin-top: 18px;
+}
+
+@media (max-width: 960px) {
+  .hero-grid > .compass-card {
+    margin-top: 0;
+  }
 }
 
 /* ==================== COMPASS GAUGE & STAT TILES ==================== */
@@ -676,6 +707,7 @@ textarea {
 /* ==================== SPOTLIGHT & CONTINGENCY ==================== */
 
 .spotlight-bar {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -683,8 +715,15 @@ textarea {
   gap: 14px;
   padding: 16px 18px;
   border-radius: 12px;
-  background: var(--bg-raised);
   border: 1px solid oklch(from var(--accent-ochre) l c h / 0.45);
+  border-left: 3px solid var(--accent-ochre);
+  background:
+    repeating-linear-gradient(
+      135deg,
+      transparent 0 10px,
+      oklch(from var(--accent-ochre) l c h / 0.03) 10px 11px
+    ),
+    var(--bg-raised);
 }
 
 .tab-strip {
