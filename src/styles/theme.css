@@ -408,7 +408,50 @@ textarea {
   display: flex;
   flex-direction: column;
   gap: 22px;
-  animation: fadeSlideUp 260ms ease both;
+}
+
+/* Orchestrated page-load cascade */
+.content-wrap > * {
+  animation: revealUp 460ms cubic-bezier(0.22, 0.68, 0.32, 1) both;
+}
+
+.content-wrap > *:nth-child(1) {
+  animation-delay: 30ms;
+}
+
+.content-wrap > *:nth-child(2) {
+  animation-delay: 80ms;
+}
+
+.content-wrap > *:nth-child(3) {
+  animation-delay: 130ms;
+}
+
+.content-wrap > *:nth-child(4) {
+  animation-delay: 180ms;
+}
+
+.content-wrap > *:nth-child(5) {
+  animation-delay: 230ms;
+}
+
+.content-wrap > *:nth-child(6) {
+  animation-delay: 280ms;
+}
+
+.content-wrap > *:nth-child(n + 7) {
+  animation-delay: 330ms;
+}
+
+@keyframes revealUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes fadeSlideUp {
@@ -900,6 +943,25 @@ textarea {
   border-color: var(--border-control);
 }
 
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .course-card {
+    transition: transform 180ms ease, border-color 140ms ease, box-shadow 180ms ease;
+  }
+
+  .course-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card);
+  }
+
+  .card-accent {
+    transition: transform 180ms ease, border-color 180ms ease;
+  }
+
+  .card-accent:hover {
+    transform: translateY(-2px);
+  }
+}
+
 .course-card.is-winner {
   border-color: oklch(from var(--accent-ochre) l c h / 0.65);
 }
@@ -1192,6 +1254,18 @@ table.data-table th {
     bottom: 78px;
     left: 14px;
     right: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 
