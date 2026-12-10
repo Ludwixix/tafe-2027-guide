@@ -905,7 +905,11 @@ textarea {
 }
 
 .timeline-item.is-done {
-  opacity: 0.72;
+  opacity: 1;
+  border-color: oklch(from var(--status-ok) l c h / 0.35);
+  background:
+    linear-gradient(90deg, var(--status-ok-soft), transparent 18%),
+    var(--bg-panel);
 }
 
 .timeline-dot {
@@ -1080,6 +1084,7 @@ textarea {
 }
 
 .bar-track {
+  position: relative;
   height: 8px;
   border-radius: 999px;
   background: var(--bg-inset);
@@ -1087,10 +1092,24 @@ textarea {
   border: 1px solid var(--border-subtle);
 }
 
+.bar-track::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to right,
+    transparent 0 calc(25% - 1px),
+    oklch(from var(--ink-primary) l c h / 0.22) calc(25% - 1px) 25%
+  );
+}
+
 .bar-fill {
   height: 100%;
+  min-width: 2px;
   border-radius: 999px;
   background: var(--accent-ochre);
+  box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.22);
   transition: width 220ms ease;
 }
 
