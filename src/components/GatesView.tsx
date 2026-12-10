@@ -269,6 +269,8 @@ export function GatesView({
             <div
               className={`callout ${verdict.passed ? 'callout-ok' : 'callout-danger'}`}
               style={{ marginTop: 4 }}
+              role="status"
+              aria-live="polite"
             >
               {verdict.passed ? (
                 <div>

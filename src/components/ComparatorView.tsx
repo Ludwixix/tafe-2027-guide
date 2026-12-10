@@ -66,6 +66,18 @@ export function ComparatorView({ weights, onUpdateWeights }: Props) {
     return true;
   });
 
+  const bucketBCount = COURSE_PATHWAYS.filter((c) => c.bucket === 'B').length;
+  const bucketACount = COURSE_PATHWAYS.filter((c) => c.bucket === 'A').length;
+  const shortlistCount = COURSE_PATHWAYS.filter(
+    (c) => c.tier === 'winner' || c.tier === 'runner-up',
+  ).length;
+  const reservesCount = COURSE_PATHWAYS.filter(
+    (c) => c.tier === 'reserve' || c.tier === 'tactical-addon',
+  ).length;
+  const excludedCount = COURSE_PATHWAYS.filter(
+    (c) => c.tier === 'gated-out' || c.tier === 'eliminated',
+  ).length;
+
   const weightSum =
     weights.d1Enjoyment +
     weights.d2Leverage +
@@ -182,7 +194,7 @@ export function ComparatorView({ weights, onUpdateWeights }: Props) {
             aria-pressed={bucketFilter === 'B'}
             onClick={() => setBucketFilter('B')}
           >
-            Bucket B: Non-IT Pivots (8)
+            Bucket B: Non-IT Pivots ({bucketBCount})
           </button>
           <button
             type="button"
@@ -190,7 +202,7 @@ export function ComparatorView({ weights, onUpdateWeights }: Props) {
             aria-pressed={bucketFilter === 'A'}
             onClick={() => setBucketFilter('A')}
           >
-            Bucket A: Adjacent Tech (4)
+            Bucket A: Adjacent Tech ({bucketACount})
           </button>
         </div>
 
@@ -209,7 +221,7 @@ export function ComparatorView({ weights, onUpdateWeights }: Props) {
             aria-pressed={tierFilter === 'shortlist'}
             onClick={() => setTierFilter('shortlist')}
           >
-            Winner &amp; Runner-Ups (4)
+            Winner &amp; Runner-Ups ({shortlistCount})
           </button>
           <button
             type="button"
@@ -217,7 +229,7 @@ export function ComparatorView({ weights, onUpdateWeights }: Props) {
             aria-pressed={tierFilter === 'reserves'}
             onClick={() => setTierFilter('reserves')}
           >
-            Reserves &amp; Bolt-On (3)
+            Reserves &amp; Bolt-On ({reservesCount})
           </button>
           <button
             type="button"
@@ -225,7 +237,7 @@ export function ComparatorView({ weights, onUpdateWeights }: Props) {
             aria-pressed={tierFilter === 'excluded'}
             onClick={() => setTierFilter('excluded')}
           >
-            Gated / Eliminated (5)
+            Gated / Eliminated ({excludedCount})
           </button>
         </div>
       </div>
@@ -241,12 +253,7 @@ export function ComparatorView({ weights, onUpdateWeights }: Props) {
               key={c.id}
               className={`course-card ${c.tier === 'winner' ? 'is-winner' : ''}`}
             >
-              <button
-                type="button"
-                className="course-head"
-                aria-expanded={isExpanded}
-                onClick={() => setExpandedId(isExpanded ? '' : c.id)}
-              >
+              <div className="course-head">
                 <div className="score-box">
                   <span className="score-num mono">{c.computedScore}</span>
                   <span className="score-denom mono">/100</span>
@@ -290,19 +297,28 @@ export function ComparatorView({ weights, onUpdateWeights }: Props) {
                   >
                     $100k+ {c.meetsBenchmark.toUpperCase()}
                   </span>
-                  <ChevronDownIcon
-                    size={18}
-                    style={{
-                      transform: isExpanded ? 'rotate(180deg)' : 'rotate(0deg)',
-                      transition: 'transform 160ms ease',
-                      color: 'var(--ink-muted)',
-                    }}
-                  />
+                  <button
+                    type="button"
+                    className="course-toggle"
+                    aria-expanded={isExpanded}
+                    aria-controls={`course-body-${c.id}`}
+                    aria-label={`${isExpanded ? 'Collapse' : 'Expand'} ${c.name} details`}
+                    onClick={() => setExpandedId(isExpanded ? '' : c.id)}
+                  >
+                    <ChevronDownIcon
+                      size={18}
+                      style={{
+                        transform: isExpanded ? 'rotate(180deg)' : 'rotate(0deg)',
+                        transition: 'transform 160ms ease',
+                        color: 'var(--ink-muted)',
+                      }}
+                    />
+                  </button>
                 </div>
-              </button>
+              </div>
 
               {isExpanded && (
-                <div className="course-body">
+                <div className="course-body" id={`course-body-${c.id}`}>
                   {/* D1 - D5 SCORE BARS */}
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                     {RUBRIC_DIMENSIONS.map((dim) => {

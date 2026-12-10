@@ -825,7 +825,24 @@ textarea {
   gap: 14px;
   align-items: center;
   text-align: left;
+  cursor: default;
+}
+
+.course-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--ink-muted);
   cursor: pointer;
+}
+
+.course-toggle:hover {
+  background: var(--bg-inset);
 }
 
 .score-box {

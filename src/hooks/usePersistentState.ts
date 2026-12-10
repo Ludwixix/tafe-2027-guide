@@ -154,5 +154,23 @@ export function useNavigatorState() {
     return () => window.clearTimeout(id);
   }, [state]);
 
+  // Keep multiple tabs in sync without a write loop.
+  useEffect(() => {
+    function onStorage(e: StorageEvent) {
+      if (e.key !== STORAGE_KEY || !e.newValue) return;
+      try {
+        const raw = JSON.parse(e.newValue) as unknown;
+        setState((prev) => {
+          const next = sanitizeNavigatorState(raw, prev);
+          return JSON.stringify(next) === JSON.stringify(prev) ? prev : next;
+        });
+      } catch {
+        // ignore malformed cross-tab payloads
+      }
+    }
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, []);
+
   return { state, setState };
 }
