@@ -2,6 +2,7 @@ import { useState, type CSSProperties } from 'react';
 import {
   COURSE_DEEP_DIVES,
   COURSE_PATHWAYS,
+  PLAN_META,
   RUBRIC_DIMENSIONS,
   type ShortlistTier,
 } from '../data/planData';
@@ -258,7 +259,7 @@ export function ComparatorView({ weights, onUpdateWeights }: Props) {
         <span>
           Showing {visible.length} of {COURSE_PATHWAYS.length}
         </span>
-        <span>· Verified 10/12/2026</span>
+        <span>· Verified {PLAN_META.deepDiveVerifiedDisplay}</span>
       </div>
 
       {visible.length === 0 ? (
@@ -456,7 +457,7 @@ export function ComparatorView({ weights, onUpdateWeights }: Props) {
                         className="mono"
                         style={{ fontSize: '0.72rem', color: 'var(--ink-muted)' }}
                       >
-                        DEEP DIVE — VERIFIED 10/12/2026
+                        DEEP DIVE — VERIFIED {PLAN_META.deepDiveVerifiedDisplay}
                       </div>
                       <p style={{ marginTop: 6 }}>
                         <strong>{deep.headline}</strong>

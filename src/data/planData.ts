@@ -141,6 +141,8 @@ export const PLAN_META = {
   coordinates: 'MELBOURNE METRO · VIC',
   anchorDate: '2026-12-08',
   anchorDisplay: '08/12/2026',
+  deepDiveVerifiedIso: '2026-12-10',
+  deepDiveVerifiedDisplay: '10/12/2026',
   vehicle: 'Personal Vehicle / SUV (Full VIC Manual & Auto)',
   casualFloorHourly: 33.05,
   ftMinHourly: 26.44,
@@ -347,6 +349,21 @@ export const TIMELINE_MILESTONES: TimelineMilestone[] = [
     portalLabel: 'Workforce Australia / Services Australia',
     portalUrl: 'https://www.workforceaustralia.gov.au',
     decisionGate: 'Approved Job Plan or Austudy + active Health Care Card verified for $1,350 RMIT fee.',
+    isCriticalDeadline: true,
+  },
+  {
+    // Derived from KEY_DATES 'gates-cutoff' (USI, Skills First, prior RTO, concession):
+    // without this row the 15/01/2027 funding-and-records deadline was absent from the
+    // timeline and the exported .ics. Gates 4–5 legitimately fall later (22–23/01).
+    id: 'm-gates-cutoff',
+    dateLabel: '15/01/2027',
+    sortDate: '2027-01-15',
+    title: 'Hard Deadline: Gates 1–3 Cleared (USI, Skills First, 2026 Records)',
+    category: 'enrolment',
+    action:
+      'USI VET transcript pulled, Skills First caps plus Health Care Card concession confirmed, and prior 2026 RTO drafts closed in writing — all with evidence saved in the Gates checklist. Gates 4 (DSS income support) and 5 (ACMA cabling scope) are due 22–23/01/2027, before RMIT classes start on 08/02/2027.',
+    portalLabel: 'Pre-Enrolment Gates (see Gates tab)',
+    decisionGate: 'Gates 1–3 cleared with written evidence; gates 4–5 scheduled before 23/01/2027.',
     isCriticalDeadline: true,
   },
   {

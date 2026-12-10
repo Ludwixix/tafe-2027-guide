@@ -17,6 +17,42 @@ An interactive, local-first web application for planning a 2027 Victorian TAFE p
 
 ```bash
 npm install
-npm test
-npm run dev
+npm test        # 39 unit, render and consistency tests
+npm run build   # tsc --noEmit && vite build → dist/
+npm run dev     # Vite dev server
 ```
+
+## Building, opening and hosting the guide
+
+`npm run build` writes `dist/`. Asset URLs are **relative** (`base: './'`), so the
+built folder works from any mount path — GitHub Pages at `/tafe-2027-guide/`, a
+plain `python3 -m http.server`, or a sub-folder on any static host.
+
+```bash
+npm run build && python3 -m http.server -d dist 8080   # then open http://localhost:8080/
+```
+
+Opening `dist/index.html` directly from the file system (`file://`) does **not**
+work: browsers block ES module scripts over `file://`. Serve it (above) or use
+`npm run build && npm run preview`. Tests assert this relative-base behaviour
+(`tests/buildConfig.test.ts`), so it cannot regress silently.
+
+## How current the figures are
+
+Every award, funding and tuition figure was verified on a recorded date — the
+gates/timeline anchor **08/12/2026** and the course deep dives **10/12/2026** —
+both held once in `PLAN_META` and read from there by the UI.
+
+The app ages itself instead of printing a permanent "VERIFIED" chip:
+
+| Verification age | What the guide does |
+|---|---|
+| < 30 days | nothing — figures are current |
+| ≥ 30 days | **FIGURES AGEING** banner naming the date and the rates to re-check |
+| ≥ 90 days | **FIGURES STALE** banner; treat figures as unverified |
+
+When you re-verify the data, update `PLAN_META.anchorDate` / `deepDiveVerifiedIso`
+and the banner follows. An unreadable date is treated as stale, never as fresh.
+Deadlines are cross-checked in `tests/deadlineConsistency.test.ts`: every Mission
+Control key date must also exist on the timeline and in the exported `.ics`.
+

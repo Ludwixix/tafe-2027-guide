@@ -3,6 +3,7 @@ import { ApplicationPlanView } from './components/ApplicationPlanView';
 import { CashflowView } from './components/CashflowView';
 import { ComparatorView } from './components/ComparatorView';
 import { GatesView } from './components/GatesView';
+import { FreshnessBanner } from './components/FreshnessBanner';
 import {
   CalendarIcon,
   ClipboardIcon,
@@ -251,6 +252,7 @@ export function App() {
           </header>
 
           <main id="main-content" ref={mainRef} tabIndex={-1} className="content-wrap">
+            <FreshnessBanner todayIso={todayIso} />
             {view === 'mission' && (
               <MissionControlView
                 checkedSubsteps={state.checkedSubsteps}

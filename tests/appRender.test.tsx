@@ -8,6 +8,7 @@ import { LogisticsDossierView } from '../src/components/LogisticsDossierView';
 import { MissionControlView } from '../src/components/MissionControlView';
 import { TimelineView } from '../src/components/TimelineView';
 import { DEFAULT_STATE } from '../src/hooks/usePersistentState';
+import { PLAN_META } from '../src/data/planData';
 
 describe('All 6 Navigator Views Render Cleanly', () => {
   it('renders MissionControlView with #1 CPP41721 recommendation and Track A offer router', () => {
@@ -46,6 +47,8 @@ describe('All 6 Navigator Views Render Cleanly', () => {
       <TimelineView completedMilestones={{}} onToggleMilestone={() => {}} />,
     );
     expect(html).toContain('09/12/2026');
+    expect(html).toContain('15/01/2027');
+    expect(html).toContain('Gates 1–3 Cleared');
     expect(html).toContain('08/02/2027');
     expect(html).toContain('24/02/2027');
     expect(html).toContain('31/03/2027');
@@ -62,7 +65,7 @@ describe('All 6 Navigator Views Render Cleanly', () => {
     expect(html).toContain('MEM50222');
     expect(html).toContain('UEE22025');
     expect(html).toContain('Tune Rubric Weights');
-    expect(html).toContain('DEEP DIVE — VERIFIED 10/12/2026');
+    expect(html).toContain(`DEEP DIVE — VERIFIED ${PLAN_META.deepDiveVerifiedDisplay}`);
     expect(html).toContain('Search course');
     expect(html).toContain('Bundoora field days');
   });
