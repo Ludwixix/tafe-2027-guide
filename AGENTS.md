@@ -31,5 +31,10 @@ Rules:
    Give it one narrow, self-contained job at a time (a single file, Doc or Gmail
    query). Route long-context coding, synthesis and multi-file work to Cline,
    Kilo or CodeGPT, and keep a fallback path.
+7. **AGENTS.md is Sam-owned.** Never edit, revert, `git checkout`, stash or
+   overwrite any `AGENTS.md` (especially `/Users/s/job-search/AGENTS.md`)
+   without Sam's explicit instruction. The pre-commit hook blocks staged
+   AGENTS.md changes unless `AGENT_COORD_ALLOW_PROTECTED=1`.
 <!-- END agent-coord -->
+
 
