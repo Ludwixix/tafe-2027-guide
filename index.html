@@ -20,6 +20,12 @@
         if (saved && saved.theme === 'light') {
           document.documentElement.setAttribute('data-theme', 'light');
         }
+        // Calm (low-distraction) is the default for ADHD-friendly reading; only an
+        // explicit opt-out turns the motion theatre back on. Focus mode is opt-in.
+        var calm = !saved || saved.calm !== false;
+        var focus = Boolean(saved && saved.focus === true);
+        document.documentElement.setAttribute('data-calm', calm ? 'on' : 'off');
+        document.documentElement.setAttribute('data-focus', focus ? 'on' : 'off');
       } catch (e) {}
     </script>
   </head>

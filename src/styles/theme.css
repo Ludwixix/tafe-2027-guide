@@ -1479,3 +1479,283 @@ table.data-table th {
     word-break: break-all;
   }
 }
+
+/* =========================================================================
+   ADHD-CALM LAYER — 2026-12-13
+   Calm by default, one clear thing to do, big tap targets, predictable motion,
+   strong wayfinding. Motion is opt-in via data-calm="off"; every effect still
+   respects prefers-reduced-motion and prefers-contrast.
+   ========================================================================= */
+
+:root {
+  --tap-min: 44px;
+  --reading-max: 68ch;
+  --space-1: 6px;
+  --space-2: 10px;
+  --space-3: 14px;
+  --space-4: 20px;
+  --space-5: 28px;
+  --space-6: 40px;
+}
+
+body {
+  line-height: 1.66;
+}
+
+.page-title {
+  font-size: clamp(1.85rem, 3.2vw, 2.6rem);
+}
+
+.page-desc {
+  max-width: var(--reading-max);
+  font-size: 1.02rem;
+  line-height: 1.66;
+}
+
+.card-title {
+  font-size: 1.14rem;
+  gap: 10px;
+}
+
+.card {
+  padding: 22px;
+}
+
+:where(.content-wrap) p {
+  max-width: var(--reading-max);
+}
+
+/* Touch targets: every primary control clears 44px */
+.btn,
+.btn-sm,
+.btn-primary,
+.btn-ghost,
+.nav-btn,
+.tab-chip,
+.topbar-actions .btn,
+.rail-footer .btn {
+  min-height: var(--tap-min);
+}
+
+.mobile-tab-btn {
+  min-height: 58px;
+}
+
+.nav-btn {
+  padding-block: 11px;
+  gap: 12px;
+}
+
+.nav-btn-left {
+  gap: 12px;
+}
+
+input[type='checkbox'],
+input[type='radio'] {
+  width: 18px;
+  height: 18px;
+}
+
+/* Wayfinding: the current view is unmistakable */
+.nav-btn[aria-current='page'] {
+  position: relative;
+  background: var(--accent-ochre-soft);
+  font-weight: 600;
+}
+
+.nav-btn[aria-current='page']::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--accent-ochre);
+}
+
+/* CALM DEFAULT — applies unless the user explicitly opts out */
+html:not([data-calm='off']) .atmosphere {
+  opacity: 0.45;
+}
+
+html:not([data-calm='off']) .atm {
+  animation: none !important;
+}
+
+html:not([data-calm='off']) body::before {
+  opacity: calc(var(--contour-opacity) * 0.5);
+}
+
+html:not([data-calm='off']) .content-wrap > * {
+  animation: none !important;
+}
+
+html:not([data-calm='off']) .card:hover,
+html:not([data-calm='off']) .btn:hover {
+  transform: none !important;
+}
+
+html:not([data-calm='off']) .card,
+html:not([data-calm='off']) .btn,
+html:not([data-calm='off']) .tab-chip,
+html:not([data-calm='off']) .nav-btn {
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease !important;
+}
+
+/* FOCUS MODE (opt-in): strip scenery + side metrics, keep only the task */
+html[data-focus='on'] .atmosphere,
+html[data-focus='on'] .coord-strip,
+html[data-focus='on'] .rail-kpi,
+html[data-focus='on'] .brand-sub {
+  display: none !important;
+}
+
+html[data-focus='on'] body::before {
+  display: none !important;
+}
+
+html[data-focus='on'] .topbar {
+  border-top: 3px solid var(--accent-ochre);
+}
+
+html[data-focus='on'] .content-wrap {
+  max-width: 980px;
+  padding-top: 18px;
+}
+
+html[data-focus='on'] .card {
+  box-shadow: none;
+}
+
+/* Progressive disclosure — dense content hides behind one calm toggle row */
+.calm-disclosure {
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  background: var(--bg-panel);
+  overflow: hidden;
+}
+
+.calm-disclosure > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  list-style: none;
+  cursor: pointer;
+  min-height: var(--tap-min);
+  padding: 16px 20px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.calm-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+
+.calm-disclosure > summary::marker {
+  content: '';
+}
+
+.calm-disclosure > summary svg {
+  transition: transform 200ms ease;
+  flex-shrink: 0;
+}
+
+.calm-disclosure[open] > summary svg {
+  transform: rotate(180deg);
+}
+
+.calm-disclosure > summary:hover {
+  background: var(--bg-raised);
+}
+
+.calm-disclosure > .calm-disclosure-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: 4px 16px 20px;
+}
+
+/* Visible progress toward the goal */
+.gate-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gate-progress-bar {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+}
+
+.gate-progress-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--status-ok);
+  transition: width 300ms ease;
+}
+
+.gate-progress-label {
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+}
+
+/* The "next action" spotlight becomes a calm, unmissable hero */
+.spotlight-bar {
+  border-radius: 16px;
+  border-left-width: 4px;
+  padding: clamp(18px, 3vw, 26px);
+}
+
+html:not([data-calm='off']) .spotlight-bar {
+  background:
+    radial-gradient(
+      120% 120% at 100% 0%,
+      color-mix(in oklab, var(--accent-ochre) 14%, transparent),
+      transparent 60%
+    ),
+    var(--bg-panel);
+}
+
+.spotlight-bar strong {
+  font-size: clamp(1.15rem, 2.4vw, 1.5rem);
+  line-height: 1.2;
+}
+
+.spotlight-bar .btn-primary {
+  min-height: 52px;
+  padding-inline: 22px;
+}
+
+/* Higher-contrast readers get harder edges, not more colour */
+@media (prefers-contrast: more) {
+  :root,
+  [data-theme='dark'] {
+    --border-subtle: oklch(0.5 0.02 245);
+  }
+
+  [data-theme='light'] {
+    --border-subtle: oklch(0.6 0.02 92);
+  }
+
+  .card,
+  .calm-disclosure,
+  .spotlight-bar {
+    border-width: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .calm-disclosure > summary svg,
+  .gate-progress-bar > span {
+    transition: none;
+  }
+}

@@ -10,6 +10,10 @@ export type ThemeMode = 'dark' | 'light';
 
 export interface NavigatorState {
   theme: ThemeMode;
+  /** Calm, low-distraction presentation (ADHD-friendly default). */
+  calm: boolean;
+  /** Focus mode: hide scenery and side metrics, keep only the current task. */
+  focus: boolean;
   checkedSubsteps: Record<string, boolean>;
   gateNotes: Record<string, string>;
   completedMilestones: Record<string, boolean>;
@@ -22,6 +26,8 @@ export const STORAGE_KEY = 'vic_2027_tafe_field_guide_v1';
 
 export const DEFAULT_STATE: NavigatorState = {
   theme: 'dark',
+  calm: true,
+  focus: false,
   checkedSubsteps: {},
   gateNotes: {},
   completedMilestones: {},
@@ -116,8 +122,13 @@ export function sanitizeNavigatorState(
     ppeBudget: num(c.ppeBudget, d.ppeBudget),
   };
 
+  const calm = typeof source.calm === 'boolean' ? source.calm : fallback.calm;
+  const focus = typeof source.focus === 'boolean' ? source.focus : fallback.focus;
+
   return {
     theme,
+    calm,
+    focus,
     checkedSubsteps: boolMap(source.checkedSubsteps, fallback.checkedSubsteps),
     gateNotes: strMap(source.gateNotes),
     completedMilestones: boolMap(source.completedMilestones, fallback.completedMilestones),
@@ -140,8 +151,11 @@ export function useNavigatorState() {
   });
 
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', state.theme);
-  }, [state.theme]);
+    const root = document.documentElement;
+    root.setAttribute('data-theme', state.theme);
+    root.setAttribute('data-calm', state.calm ? 'on' : 'off');
+    root.setAttribute('data-focus', state.focus ? 'on' : 'off');
+  }, [state.theme, state.calm, state.focus]);
 
   useEffect(() => {
     const id = window.setTimeout(() => {

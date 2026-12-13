@@ -85,6 +85,16 @@ export function App() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
+  // Escape leaves focus mode — always give an obvious way back out (ADHD wayfinding).
+  useEffect(() => {
+    if (!state.focus) return;
+    function onEscape(e: KeyboardEvent) {
+      if (e.key === 'Escape') setState((prev) => ({ ...prev, focus: false }));
+    }
+    window.addEventListener('keydown', onEscape);
+    return () => window.removeEventListener('keydown', onEscape);
+  }, [state.focus, setState]);
+
   const clearedGates = PRE_ENROLMENT_GATES.filter((g) =>
     g.substeps.every((s) => state.checkedSubsteps[s.id]),
   ).length;
@@ -109,6 +119,9 @@ export function App() {
       theme: prev.theme === 'dark' ? 'light' : 'dark',
     }));
   };
+
+  const toggleCalm = () => setState((prev) => ({ ...prev, calm: !prev.calm }));
+  const toggleFocus = () => setState((prev) => ({ ...prev, focus: !prev.focus }));
 
   const toggleSubstep = (substepId: string) => {
     setState((prev) => ({
@@ -240,6 +253,32 @@ export function App() {
             </div>
             <div className="topbar-actions">
               <span className="badge badge-ochre mono">GATES {clearedGates}/5</span>
+              <button
+                type="button"
+                className={`btn btn-sm ${state.calm ? 'btn-primary' : 'btn-ghost'}`}
+                onClick={toggleCalm}
+                aria-pressed={state.calm}
+                aria-label={
+                  state.calm
+                    ? 'Calm mode is on — switch to vivid motion'
+                    : 'Switch to calm, low-distraction mode'
+                }
+                title="Calm mode: quiet the scenery and motion (ADHD-friendly)"
+              >
+                <SlidersIcon size={15} /> {state.calm ? 'Calm' : 'Vivid'}
+              </button>
+              <button
+                type="button"
+                className={`btn btn-sm ${state.focus ? 'btn-primary' : 'btn-ghost'}`}
+                onClick={toggleFocus}
+                aria-pressed={state.focus}
+                aria-label={
+                  state.focus ? 'Focus mode is on — exit focus' : 'Enter focus mode'
+                }
+                title="Focus mode: hide scenery and side metrics, keep only the task"
+              >
+                <CompassIcon size={15} /> {state.focus ? 'Exit focus' : 'Focus'}
+              </button>
               <button
                 type="button"
                 className="btn btn-sm btn-ghost"

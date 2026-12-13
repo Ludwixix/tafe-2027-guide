@@ -1,7 +1,12 @@
 import { useState } from 'react';
 import { PRE_ENROLMENT_GATES } from '../data/planData';
 import { evaluateWorkRefusalGate } from '../lib/calculations';
-import { AlertTriangleIcon, ExternalLinkIcon, ShieldCheckIcon } from './Icons';
+import {
+  AlertTriangleIcon,
+  ChevronDownIcon,
+  ExternalLinkIcon,
+  ShieldCheckIcon,
+} from './Icons';
 
 interface Props {
   checkedSubsteps: Record<string, boolean>;
@@ -50,6 +55,15 @@ export function GatesView({
         </div>
         <span className={`badge ${clearedCount === 5 ? 'badge-ok' : 'badge-ochre'} mono`}>
           {clearedCount} / 5 GATES CLEARED
+        </span>
+      </div>
+
+      <div className="gate-progress" aria-label={`${clearedCount} of 5 gates cleared`}>
+        <div className="gate-progress-bar" aria-hidden="true">
+          <span style={{ width: `${(clearedCount / 5) * 100}%` }} />
+        </div>
+        <span className="gate-progress-label mono">
+          {clearedCount} of 5 gates cleared · each unlocks as you tick every substep
         </span>
       </div>
 
@@ -175,7 +189,13 @@ export function GatesView({
         })}
       </section>
 
-      {/* INTERACTIVE WORK-REFUSAL GATE CHECKER */}
+      {/* INTERACTIVE WORK-REFUSAL GATE CHECKER — secondary, so it lives behind a calm toggle */}
+      <details className="calm-disclosure">
+        <summary>
+          <span>Track B Work-Refusal Gate Checker — test a casual or bridge offer</span>
+          <ChevronDownIcon size={18} />
+        </summary>
+        <div className="calm-disclosure-body">
       <section className="card" aria-label="Services Australia Work-Refusal Gate Tester">
         <div className="card-header">
           <div>
@@ -294,6 +314,8 @@ export function GatesView({
           </div>
         </div>
       </section>
+        </div>
+      </details>
     </>
   );
 }
